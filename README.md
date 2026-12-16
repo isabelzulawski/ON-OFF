@@ -8,7 +8,9 @@ ON/OFF combines a physical electronics demonstration with a minimal, scrolling w
 
 The public preview includes the lessons and illustrations. Live hardware readings are marked unavailable because GitHub Pages is not connected to the circuit. The hardware-connected version runs directly on the microcontroller.
 
-![ON/OFF breadboard circuit](onoff_bb.jpeg)
+![ON/OFF breadboard circuit with labeled components](assets/labeled-circuit.jpg)
+
+[View the original circuit photo](onoff_bb.jpeg). The chips in the labeled photo are, from top to bottom: **CD4081 (AND), CD4071 (OR), CD4069 (NOT)**.
 
 ## Implementation overview
 
@@ -214,6 +216,8 @@ The repository's [index.html](index.html) is a standalone presentation of the we
 
 **https://isabelzulawski.github.io/ON-OFF/**
 
+The preview includes the labeled circuit photo immediately before “What is a breadboard?”. The photo is responsive, loads lazily, and opens at full size when selected. It is stored locally in this repository at `assets/labeled-circuit.jpg`; it is not embedded in the ESP8266 firmware.
+
 The preview preserves the lessons and drawings but removes the hardware JavaScript and network requests. Its input/output values are dashes, and a visible notice says live hardware readings are unavailable. It does not simulate measurements or remotely control the breadboard.
 
 The two versions are maintained separately:
@@ -258,6 +262,8 @@ For hardware validation, check the following on the assembled circuit:
 ON-OFF/
 ├── ON_OFF_slayyy/
 │   └── ON_OFF_slayyy.ino   # ESP8266 firmware and hardware-connected website
+├── assets/
+│   └── labeled-circuit.jpg # Labeled circuit photograph
 ├── index.html             # Public, hardware-free website preview
 ├── onoff_bb.jpeg           # Circuit photograph
 └── README.md              # Project implementation and setup
