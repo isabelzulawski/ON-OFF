@@ -20,6 +20,8 @@ The 36-second clip shows the physical circuit controlling the pixel-art canvas a
 
 [Watch the demo on GitHub](https://github.com/isabelzulawski/ON-OFF/blob/main/assets/on-off-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/isabelzulawski/ON-OFF/main/assets/on-off-demo.mp4)
 
+[Watch the second demo on GitHub](https://github.com/isabelzulawski/ON-OFF/blob/main/assets/on-off-second-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/isabelzulawski/ON-OFF/main/assets/on-off-second-demo.mp4)
+
 ## Implementation overview
 
 The project has three connected layers:
