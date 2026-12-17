@@ -16,9 +16,9 @@ The public preview includes the lessons and illustrations. Live hardware reading
 
 The 36-second clip shows the physical circuit controlling the pixel-art canvas at 2× speed.
 
-[![Watch the ON/OFF pixel art demo](assets/on-off-demo-poster.jpg)](https://isabelzulawski.github.io/ON-OFF/#demo)
+[![Watch the ON/OFF pixel art demo](assets/on-off-demo-poster.jpg)](https://github.com/isabelzulawski/ON-OFF/blob/main/assets/on-off-demo.mp4)
 
-[Watch the demo on the website](https://isabelzulawski.github.io/ON-OFF/#demo) · [Download the MP4](https://isabelzulawski.github.io/ON-OFF/assets/on-off-demo.mp4)
+[Watch the demo on GitHub](https://github.com/isabelzulawski/ON-OFF/blob/main/assets/on-off-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/isabelzulawski/ON-OFF/main/assets/on-off-demo.mp4)
 
 ## Implementation overview
 
