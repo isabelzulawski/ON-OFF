@@ -148,7 +148,7 @@ The original CircuitQuest access-point approach, server library, pin assignments
 
 `/state` returns `a`, `b`, `or`, `and`, `not`, `led`, `adc`, and `selected`. The `led` field represents the selected chip's logical output, not a measured LED brightness. At minimum PWM brightness, the LED can be dark even when that logical output is `1`.
 
-The JSON response is formatted into a bounded `char[160]` buffer using `snprintf`, avoiding repeated dynamic `String` concatenation. The server library and selection argument handling still use their normal internal allocations.
+The JSON response is formatted into a bounded `char[512]` buffer using `snprintf`, avoiding repeated dynamic `String` concatenation. The server library and selection argument handling still use their normal internal allocations.
 
 ### Physical output selection and PWM
 
@@ -182,7 +182,8 @@ The continuous page covers:
 10. OR gate
 11. NOT gate
 12. Potentiometer
-13. Conclusion
+13. Pixel-art canvas
+14. Conclusion
 
 The physical circuit is the main interaction. There are no quizzes, forms, or locked lessons.
 
@@ -202,13 +203,30 @@ The LED exercise still needs B OFF even though the small `DIP 1: OFF` label was 
 
 ### Conservative live updates
 
-Only the five hardware exercise sections request live data. During an active exercise, requests normally occur **one second after the previous request sequence finishes**. Requests are serialized, each has a **3.5-second timeout**, and failures back off to a maximum **eight-second retry interval**. Hidden tabs stop polling.
+The five original hardware exercises and the pixel-art activity request live data. During an active exercise, requests normally occur **one second after the previous request sequence finishes**. Requests are serialized, each has a **3.5-second timeout**, and failures back off to a maximum **eight-second retry interval**. Hidden tabs stop polling.
 
 The browser reads `/state` first and posts to `/select` only if the selected gate differs from the lesson's gate. After a selection it reads the state again. Outside an exercise, polling stops and the last selected gate remains in control.
 
 The educational content remains readable during a temporary disconnect. Live feedback changes to an offline/retrying status rather than preventing progress. Very short button presses may happen between readings and therefore may not appear on screen.
 
 Use one active lesson browser at a time: multiple browsers share the same hardware selection and can compete to change it.
+
+## Pixel-art canvas
+
+After the potentiometer lesson, visitors can paint an **8 × 8 pixel canvas** with the physical controls:
+
+- **Potentiometer:** selects one of 64 cells, scanning left to right across each row from the top row to the bottom row.
+- **Pushbutton A:** paints the selected cell once per press. Holding the button does not repeatedly paint.
+- **DIP switch 1 / B:** OFF paints white; ON paints red. Painting an existing cell replaces its color.
+- **Clear canvas:** resets the drawing in the current browser.
+
+The canvas starts black. Drawings stay in browser memory while the page is open; they are not stored on the ESP8266 and reset on page reload. The selected row, column, and color appear below the canvas.
+
+The firmware debounces the button for 25 ms without a blocking delay. It records each rising edge with the latest A0 sample and physical DIP value in a fixed eight-event ring buffer. `/state?art=1` adds `pressSeq` and `presses` (ordered `[sequence, adc, dip]` entries) to the normal JSON response. Regular `/state` requests keep the existing fields. Button events continue to be recorded even outside the canvas; the browser establishes a fresh event baseline when entering or returning to the activity so earlier lesson presses are not replayed.
+
+The canvas polls at 500 ms after a request sequence finishes, only while its section is active and the tab is visible. Other exercises retain their one-second cadence. Failed requests back off to eight seconds. Buffering retains up to eight recent presses between successful reads; longer disconnects or faster input can lose earlier events, and the page reports missed taps when it detects a gap. Potentiometer selection uses the existing approximate 0–555 ADC calibration. The same physical NOT output remains selected during this activity, and LED brightness still follows the original PWM mapping.
+
+The GitHub Pages preview offers a separate, clearly labeled **click/tap demo** with a Color button. Keyboard users can focus the canvas, move with arrow keys, and paint with Space or Enter. It makes no hardware requests and does not claim its pixels are live circuit measurements.
 
 ## Public preview and GitHub Pages
 
@@ -218,7 +236,7 @@ The repository's [index.html](index.html) is a standalone presentation of the we
 
 The preview includes the labeled circuit photo immediately before “What is a breadboard?”. The photo is responsive, loads lazily, and opens at full size when selected. It is stored locally in this repository at `assets/labeled-circuit.jpg`; it is not embedded in the ESP8266 firmware.
 
-The preview preserves the lessons and drawings but removes the hardware JavaScript and network requests. Its input/output values are dashes, and a visible notice says live hardware readings are unavailable. It does not simulate measurements or remotely control the breadboard.
+The preview preserves the lessons and drawings, removes the hardware JavaScript and network requests, and adds a local click/tap pixel-art demo. Its input/output values are dashes, and a visible notice says live hardware readings are unavailable. It does not simulate measurements or remotely control the breadboard.
 
 The two versions are maintained separately:
 
@@ -243,9 +261,9 @@ The Wi-Fi name remains CircuitQuest even though the educational website is named
 
 ## Verification and limitations
 
-Checks performed during development included JavaScript syntax checks, mocked tests for section dwell and serialized polling/selection, static checks for the lesson count and offline assets, flash-serving and PWM configuration checks, and preservation of the original sketch backup in the development deliverables. The GitHub Pages build completed successfully, and its public HTTPS page was fetched to verify all 13 sections and the hardware-unavailable notice.
+Checks performed during development included JavaScript syntax checks, mocked tests for section dwell and serialized polling/selection, static checks for the lesson count and offline assets, flash-serving and PWM configuration checks, and preservation of the original sketch backup in the development deliverables. The GitHub Pages build completed successfully, and its public HTTPS page was fetched to verify the original 13 sections and the hardware-unavailable notice; the pixel-art activity brings the page to 14 sections.
 
-These checks do **not** establish real-hardware performance. Arduino compilation, device rendering, measured RAM/flash usage, physical gate behavior, knob direction, and long-term Wi-Fi stability were not independently verified in this development session.
+The pixel-art extension passed JavaScript syntax checks, mocked tests for captured positions/colors, duplicate events, reboot baselines, missed-tap reporting, polling isolation, and preview controls; and C++ host tests with stubbed ESP8266 interfaces for button debouncing, event buffering, bounded JSON, and the physical-output/PWM path. Its click/tap demo was also checked in a browser at desktop and 390-pixel phone widths, including painting, color switching, keyboard input, and clearing. The C++ host checks are not an ESP8266 toolchain compilation. These checks do **not** establish real-hardware performance. Arduino compilation, device rendering, measured RAM/flash usage, physical gate behavior, knob direction, and long-term Wi-Fi stability were not independently verified in this development session.
 
 For hardware validation, check the following on the assembled circuit:
 
@@ -268,3 +286,4 @@ ON-OFF/
 ├── onoff_bb.jpeg           # Circuit photograph
 └── README.md              # Project implementation and setup
 ```
+
