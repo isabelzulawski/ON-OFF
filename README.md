@@ -12,6 +12,14 @@ The public preview includes the lessons and illustrations. Live hardware reading
 
 [View the original circuit photo](onoff_bb.jpeg). The chips in the labeled photo are, from top to bottom: **CD4081 (AND), CD4071 (OR), CD4069 (NOT)**.
 
+## Pixel art video demo
+
+The 36-second clip shows the physical circuit controlling the pixel-art canvas at 2× speed.
+
+[![Watch the ON/OFF pixel art demo](assets/on-off-demo-poster.jpg)](https://isabelzulawski.github.io/ON-OFF/#demo)
+
+[Watch the demo on the website](https://isabelzulawski.github.io/ON-OFF/#demo) · [Download the MP4](https://isabelzulawski.github.io/ON-OFF/assets/on-off-demo.mp4)
+
 ## Implementation overview
 
 The project has three connected layers:
